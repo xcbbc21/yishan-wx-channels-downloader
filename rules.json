@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://yuanbao.tencent.com"
+        },
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://yuanbao.tencent.com/chat/naQivTmsDa/cf4d0079-ed1b-4c55-a3f3-2ca1379727d1"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||yuanbao.tencent.com/api/weixin/get_parse_result",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://channels.weixin.qq.com"
+        },
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://channels.weixin.qq.com/finder-preview/pages/feed"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||channels.weixin.qq.com/finder-preview/api/feed/get_feed_info",
+      "resourceTypes": ["xmlhttprequest"]
+    }
+  }
+]

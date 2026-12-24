@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一闪｜微信视频号下载助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" alt="">
+        <div class="brand-text">
+          <h1>一闪｜微信视频号下载助手</h1>
+          <span class="subtitle">免代理 · 免证书 · 个人自用</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="openTabBtn" class="icon-btn" type="button" title="在新标签页中打开">
+          新标签页打开
+        </button>
+      </div>
+    </header>
+
+    <section class="session-bar" id="sessionBar">
+      <div class="session-info">
+        <span class="status-dot" id="sessionDot"></span>
+        <span id="sessionText">正在检测腾讯元宝登录状态...</span>
+      </div>
+      <div class="session-actions">
+        <button id="refreshSessionBtn" class="link-btn" type="button" title="刷新登录状态">刷新</button>
+        <button id="loginBtn" class="pill-btn" type="button">去登录元宝</button>
+      </div>
+    </section>
+
+    <section id="clipboardBanner" class="clipboard-banner" hidden>
+      <div class="clipboard-banner-text">
+        <strong>检测到剪贴板中的视频号链接</strong>
+        <span id="clipboardPreview" class="clipboard-preview"></span>
+      </div>
+      <button id="useClipboardBtn" class="pill-btn primary" type="button">立即解析</button>
+    </section>
+
+    <section class="input-card">
+      <label class="input-label" for="urlInput">视频号分享链接或整段文案</label>
+      <textarea
+        id="urlInput"
+        rows="3"
+        placeholder="粘贴从微信复制的视频号分享链接，例如：https://weixin.qq.com/sph/xxx&#10;也支持直接粘贴整段带标题的分享文案"
+        autofocus
+      ></textarea>
+      <div class="input-actions">
+        <button id="pasteParseBtn" class="btn secondary" type="button">粘贴并解析</button>
+        <button id="clearInputBtn" class="btn ghost" type="button">清空</button>
+        <button id="fetchBtn" class="btn primary" type="button">解析</button>
+      </div>
+    </section>
+
+    <div id="statusBar" class="status-bar" hidden></div>
+
+    <div id="errorCard" class="error-card" role="alert" hidden>
+      <div class="error-title" id="errorTitle"></div>
+      <div class="error-content" id="errorContent"></div>
+      <div class="error-actions" id="errorActions" hidden>
+        <button id="errorLoginBtn" class="pill-btn primary" type="button">前往登录腾讯元宝</button>
+      </div>
+    </div>
+
+    <section id="resultSection" class="result-card" hidden></section>
+
+    <section class="history-section">
+      <details id="historyDetails">
+        <summary class="history-summary">
+          <span>最近解析记录（<span id="historyCount">0</span>）</span>
+          <button id="clearHistoryBtn" class="link-btn danger" type="button">清空历史</button>
+        </summary>
+        <div id="historyList" class="history-list"></div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <span>仅限个人学习与备份使用，请遵守相关平台规则与版权法规。</span>
+      <a href="https://github.com/ltaoo/wx_channels_download" target="_blank" rel="noreferrer">灵感来源：wx_channels_download</a>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

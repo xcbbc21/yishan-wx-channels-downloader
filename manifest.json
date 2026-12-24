@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "一闪｜微信视频号下载助手",
+  "version": "1.0.0",
+  "description": "粘贴微信视频号分享链接，免代理免证书一键解析预览并下载视频、封面及图集 BGM",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "一闪｜微信视频号下载助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "cookies",
+    "downloads",
+    "storage",
+    "declarativeNetRequestWithHostAccess",
+    "contextMenus",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://yuanbao.tencent.com/*",
+    "https://*.tencent.com/*",
+    "https://channels.weixin.qq.com/*",
+    "https://weixin.qq.com/*",
+    "https://*.qq.com/*",
+    "https://*.qpic.cn/*",
+    "https://*.qlogo.cn/*",
+    "https://*.myqcloud.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+.DS_Store
+dist/
+*.zip
+tests/_test_output.zip
+node_modules/
