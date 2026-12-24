@@ -1,4 +1,5 @@
 .DS_Store
+_metadata/
 dist/
 *.zip
 tests/_test_output.zip
