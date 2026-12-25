@@ -1,0 +1,157 @@
+name: Build & Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Run SphCore unit tests
+        run: dotnet test windows/tests/SphCore.Tests/SphCore.Tests.csproj -c Release
+
+      - name: Publish Windows single-file executable
+        run: >
+          dotnet publish windows/src/YishanChannelsWin/YishanChannelsWin.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+          -o dist/win-x64
+
+      - name: Package Windows release archive
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/win-x64/YishanWxChannels.exe")) {
+            throw "YishanWxChannels.exe not found!"
+          }
+          New-Item -ItemType Directory -Force -Path "dist/pkg-win" | Out-Null
+          Copy-Item "dist/win-x64/YishanWxChannels.exe" "dist/pkg-win/"
+          Copy-Item "README.md" "dist/pkg-win/"
+          Copy-Item "LICENSE" "dist/pkg-win/"
+          New-Item -ItemType Directory -Force -Path "dist/artifacts" | Out-Null
+          Compress-Archive -Path "dist/pkg-win/*" -DestinationPath "dist/artifacts/yishan-wx-channels-downloader-windows-x64.zip" -Force
+          Get-Item "dist/artifacts/yishan-wx-channels-downloader-windows-x64.zip" | Format-List Name, Length
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: dist/artifacts/yishan-wx-channels-downloader-windows-x64.zip
+
+  build-macos:
+    name: Build macOS (arm64)
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build & sign macOS app bundle
+        run: |
+          chmod +x macos/build_app.sh
+          ./macos/build_app.sh
+
+      - name: Package macOS release archive
+        run: |
+          mkdir -p dist/artifacts
+          ditto -c -k --sequesterRsrc --keepParent "macos/build/一闪｜视频号下载助手.app" "dist/artifacts/yishan-wx-channels-downloader-macos-arm64.zip"
+          ls -lh dist/artifacts/yishan-wx-channels-downloader-macos-arm64.zip
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: dist/artifacts/yishan-wx-channels-downloader-macos-arm64.zip
+
+  build-chrome-ext:
+    name: Build Chrome Extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Chrome extension tests
+        run: |
+          node tests/run-tests.mjs
+          rm -f tests/_test_output.zip
+
+      - name: Package Chrome extension archive
+        run: |
+          mkdir -p dist/artifacts
+          zip -r dist/artifacts/yishan-wx-channels-downloader-chrome-ext.zip \
+            manifest.json rules.json background.js popup.html popup.css popup.js lib icons README.md LICENSE \
+            -x "*.DS_Store"
+          unzip -t dist/artifacts/yishan-wx-channels-downloader-chrome-ext.zip
+
+      - name: Upload Chrome extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-ext
+          path: dist/artifacts/yishan-wx-channels-downloader-chrome-ext.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-macos, build-chrome-ext]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh release-assets
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cat > release-notes.md <<'EOF'
+          ## 一闪｜微信视频号下载助手（Windows / macOS / Chrome 插件三端合集）
+
+          一闪实验室开源小工具：基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 分享链接解析链路，**零后端、免代理、免根证书**。
+
+          ### 下载选择
+          - **Windows 原生版（x64）**：`yishan-wx-channels-downloader-windows-x64.zip` — 解压运行 `YishanWxChannels.exe`（系统托盘常驻、Win32 剪贴板零轮询监听、默认弹出预览卡片点下载、可切换自动下载，内置 WebView2 腾讯元宝登录）
+          - **macOS 原生版（Apple Silicon）**：`yishan-wx-channels-downloader-macos-arm64.zip` — 解压将 `一闪｜视频号下载助手.app` 拖入「应用程序」（菜单栏常驻、默认预览确认/可切换自动下载，内置 Safari UA 登录窗口）
+          - **Chrome / Edge 插件（MV3）**：`yishan-wx-channels-downloader-chrome-ext.zip` — 解压后在 `chrome://extensions/` 开启开发者模式加载
+
+          ### 核心亮点
+          - 严格**仅识别微信视频号**（`weixin.qq.com/sph/...` 或 `finder-preview` 链接），不干扰平时复制文字、图片或其他网址
+          - 支持**双模式切换**：默认弹出预览卡片手动点下载 / 菜单栏切换为捕捉后自动下载
+          - 支持 H.264 / H.265 编码切换、图集按文件夹保存或打包 UTF-8 ZIP、封面与 BGM 单独下载
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/*.zip --clobber
+          else
+            gh release create "$TAG" release-assets/*.zip \
+              --title "${TAG} — 一闪｜微信视频号下载助手（Windows / macOS / Chrome）" \
+              --notes-file release-notes.md
+          fi

@@ -4,3 +4,9 @@ dist/
 *.zip
 tests/_test_output.zip
 node_modules/
+macos/.build/
+macos/build/
+macos/Assets/*.iconset/
+windows/**/bin/
+windows/**/obj/
+windows/publish/

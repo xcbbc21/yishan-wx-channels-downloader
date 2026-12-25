@@ -1,12 +1,60 @@
 # 一闪｜微信视频号下载助手
 
-基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 的分享链接解析链路改造成的**纯本地、零后端、免代理、免根证书** Chrome/Edge（Manifest V3）浏览器插件。
+基于 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 的分享链接解析链路改造成的**纯本地、零后端、免代理、免根证书**下载工具，提供三种使用形态：
+
+- **Windows 原生托盘应用**（`windows/`）：.NET 8 WPF + Edge WebView2，单文件免安装运行，系统托盘常驻实时监听剪贴板（**严格仅识别微信视频号**）。
+- **macOS 原生菜单栏应用**（`macos/`）：一闪实验室翠鸟图标、常驻后台实时监听剪贴板（**严格仅识别微信视频号**），默认弹出预览卡片点下载，菜单栏可一键切换自动下载模式。
+- **Chrome / Edge 浏览器插件**（Manifest V3）：无需安装桌面软件，复用浏览器腾讯元宝登录态。
 
 无需安装 Go 程序、无需管理员权限、无需配置 Cloudflare Worker 或手动抓取 Cookie。
 
 ---
 
-## 安装方法
+## Windows 原生桌面版（`windows/`）
+
+### 安装与使用
+1. 前往 [Releases 页面](https://github.com/xcbbc21/yishan-wx-channels-downloader/releases) 下载 `yishan-wx-channels-downloader-windows-x64.zip` 并解压。
+2. 双击运行 `YishanWxChannels.exe`（Windows 10/11 已内置 Edge WebView2 Runtime；若提示缺少组件，按提示安装微软 WebView2 Runtime 即可）。
+3. 首次点击右上角 **「登录元宝」** 扫码登录一次，之后关掉窗口依然常驻右下角系统托盘监听剪贴板。
+
+### 主要特性
+- Win32 `AddClipboardFormatListener` 零轮询监听剪贴板，严格仅匹配微信视频号分享链接。
+- 右键托盘图标或点击主窗口顶部可随时切换：**默认弹出预览卡片手动下载** / **捕捉到链接后自动下载**。
+- 支持 H.264 / H.265 编码切换、内嵌播放预览、图集文件夹或 UTF-8 ZIP 保存、封面与 BGM 单独下载、拖入链接解析与系统气泡通知。
+
+### 本地编译 / 在线编译
+- 项目已配置 GitHub Actions 工作流（[.github/workflows/build-release.yml](.github/workflows/build-release.yml)），推送 `v*` 标签或手动触发即可在 `windows-latest` 在线编译发布单文件 `YishanWxChannels.exe`。
+- 在 Windows 上也可直接执行：
+  ```powershell
+  dotnet test windows/tests/SphCore.Tests/SphCore.Tests.csproj -c Release
+  dotnet publish windows/src/YishanChannelsWin/YishanChannelsWin.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist/win-x64
+  ```
+
+---
+
+## macOS 原生桌面版（`macos/`）
+
+### 主要特性
+- **仅盯微信视频号**：通过 `NSPasteboard.changeCount` 轻量监听剪贴板，严格仅匹配 `weixin.qq.com/sph/...` 与 `finder-preview` 链接，平时复制文字、图片或其他网址完全不打扰。
+- **双模式菜单随时切换**：
+  - **默认**：弹出预览卡片，确认作者/文案/封面或播放预览后，手动点击下载；
+  - **自动模式**：捕捉到新链接后静默解析并自动下载，完成后发送系统通知（点击在 Finder 显示）。
+- **脱离浏览器独立登录**：内置原生 `WKWebView` 腾讯元宝登录窗口，登录态自动持久化在应用内部。
+- **完整下载能力**：支持 H.264 / H.265 编码切换、视频进度条、图集按文件夹保存或打包 UTF-8 ZIP、单独下载封面/BGM、拖入链接解析。
+
+### 本地编译打包
+
+```bash
+cd macos
+chmod +x build_app.sh
+./build_app.sh
+```
+
+打包产物位于 `macos/build/一闪｜视频号下载助手.app`，直接双击运行或拖入「应用程序」文件夹即可。
+
+---
+
+## Chrome / Edge 浏览器插件安装方法
 
 ### 方式一：下载 Release 安装包（推荐）
 

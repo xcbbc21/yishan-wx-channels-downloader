@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Yishan Lab — Flash Kingfisher Badge (Optically Balanced)</title>
+  <defs>
+    <linearGradient id="lb2_bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#133239"/>
+      <stop offset="100%" stop-color="#09191D"/>
+    </linearGradient>
+    <linearGradient id="lb2_head" x1="63" y1="41" x2="142" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#45E6DC"/>
+      <stop offset="100%" stop-color="#14A59F"/>
+    </linearGradient>
+    <linearGradient id="lb2_wing" x1="39" y1="74" x2="128" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#159CA3"/>
+      <stop offset="100%" stop-color="#095B66"/>
+    </linearGradient>
+    <linearGradient id="lb2_beak" x1="140" y1="73" x2="217" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B6F5EF"/>
+      <stop offset="100%" stop-color="#46B8B3"/>
+    </linearGradient>
+    <linearGradient id="lb2_tail" x1="149" y1="106" x2="40" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD06B"/>
+      <stop offset="100%" stop-color="#F5932E"/>
+    </linearGradient>
+    <linearGradient id="lb2_breast" x1="149" y1="106" x2="90" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FA8A32"/>
+      <stop offset="100%" stop-color="#D95618"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#lb2_bg)"/>
+  <g transform="translate(15 6) scale(0.96)">
+    <path fill="url(#lb2_wing)" d="M39 74 H96.6 L128.2 105.5 L99 134 Z"/>
+    <path fill="url(#lb2_beak)" d="M144.4 73 H217 L138.4 94.2 Z"/>
+    <path fill="url(#lb2_head)" fill-rule="evenodd" d="M63 41 H113 L145 73 L139 94 L127.5 105.5 Z M121 69 A8 8 0 1 0 121 85 A8 8 0 1 0 121 69 Z"/>
+    <path fill="url(#lb2_tail)" d="M149 106 A82 82 0 0 1 71 215 H40 Z"/>
+    <path fill="url(#lb2_breast)" d="M149 106 A82 82 0 0 1 71 215 L149 106 Z"/>
+  </g>
+</svg>
