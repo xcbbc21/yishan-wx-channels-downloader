@@ -10,6 +10,17 @@
 
 ---
 
+## 界面预览
+
+| macOS / Windows 原生桌面版 | Chrome / Edge 浏览器插件 |
+| :---: | :---: |
+| ![macOS 原生桌面版](./docs/screenshots/macos-app.jpg) | ![Chrome / Edge 浏览器插件](./docs/screenshots/chrome-ext.png) |
+| *菜单栏 / 系统托盘常驻，实时监听剪贴板（仅微信视频号）* | *统一翠鸟徽章，自动复用浏览器腾讯元宝登录态* |
+
+> Windows 原生版采用同款翠鸟主题桌面界面与系统托盘双模式交互。
+
+---
+
 ## Windows 原生桌面版（`windows/`）
 
 ### 安装与使用
