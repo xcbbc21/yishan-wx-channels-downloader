@@ -142,8 +142,8 @@ public sealed class AppSettings : INotifyPropertyChanged
     {
         public bool ClipboardMonitoringEnabled { get; set; } = true;
         public bool AutoDownloadOnClipboard { get; set; } = false;
-        public string PreferredCodec { get; set; } = nameof(VideoCodecPreference.H264);
-        public string PictureSaveMode { get; set; } = nameof(PictureSaveMode.Folder);
+        public string PreferredCodec { get; set; } = nameof(SphCore.VideoCodecPreference.H264);
+        public string PictureSaveMode { get; set; } = nameof(SphCore.PictureSaveMode.Folder);
         public string DownloadDirectory { get; set; } = string.Empty;
         public bool ShowNotifications { get; set; } = true;
     }
